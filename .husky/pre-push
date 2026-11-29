@@ -1,0 +1,38 @@
+#!/bin/bash
+
+dir=$(dirname "$0")
+branch=$(git branch --show-current)
+set +e
+
+for f in "$dir/branches"/_all/pre-commit*; do
+    if [ ! -e "$f" ]; then
+        continue
+    fi
+
+    chmod +x $f
+    sh $f
+
+    if [ $? -ne 0 ]; then
+        exit 1
+    fi
+done
+
+
+for dir in "$dir/branches"/pre-commit/*/; do
+    name=$(basename $dir)
+
+    if [ $name != "$branch" ]; then
+        continue
+    fi
+
+    for f in "$dir"*; do
+        chmod +x $f
+        sh $f
+
+        if [ $? -ne 0 ]; then
+            exit 1
+        fi
+    done
+done
+
+set -e
