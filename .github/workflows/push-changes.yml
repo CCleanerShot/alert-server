@@ -23,10 +23,10 @@ jobs:
         with:
           python-version: 3.12
       - name: Check ENVs
-        run: python ./.github/scripts/_general/check_envs.py
+        run: python .github/scripts/main.py _general check_env
       - name: Setup SSH
-        run: python ./.github/scripts/_general/setup_ssh.py
+        run: python .github/scripts/main.py _general setup_ssh
       - name: Deploy Changes
-        run: python ./.github/scripts/push-changes/deploy_changes.py
+        run: python .github/scripts/main.py push-changes deploy_changes
       - name: Restart Server
-        run: python ./.github/scripts/push-changes/restart_server.py
+        run: python .github/scripts/main.py push-changes restart_server
