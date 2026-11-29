@@ -21,7 +21,7 @@ jobs:
               with:
                 python-version: 3.12
             - name: Check ENVs
-              run: python ./scripts/_general/check_envs.py
+              run: python ./scripts/_general/check_env.py
             - name: Setup SSH
               run: python ./scripts/_general/setup_ssh.py
             - name: Setup Git
