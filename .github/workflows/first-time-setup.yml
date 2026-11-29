@@ -21,14 +21,14 @@ jobs:
               with:
                 python-version: 3.12
             - name: Check ENVs
-              run: python ./github/scripts/_general/check_env.py
+              run: python ./.github/scripts/_general/check_env.py
             - name: Setup SSH
-              run: python ./github/scripts/_general/setup_ssh.py
+              run: python ./.github/scripts/_general/setup_ssh.py
             - name: Setup Git
-              run: python ./github/scripts/first-time-setup/setup_git.py
+              run: python ./.github/scripts/first-time-setup/setup_git.py
             - name: Setup Docker
-              run: python ./github/scripts/first-time-setup/setup_docker.py
+              run: python ./.github/scripts/first-time-setup/setup_docker.py
             - name: Setup 'ntfy'
-              run: python ./github/scripts/first-time-setup/setup_ntfy.py
+              run: python ./.github/scripts/first-time-setup/setup_ntfy.py
             - name: Setup Repository
-              run: python ./github/scripts/first-time-setup/setup_repo.py
+              run: python ./.github/scripts/first-time-setup/setup_repo.py
