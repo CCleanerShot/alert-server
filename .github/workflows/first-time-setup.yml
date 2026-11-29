@@ -1,0 +1,34 @@
+name: First time setup on a server
+
+on:
+    workflow_dispatch:
+
+env:
+    SERVER_FOLDER: ${{ secrets.SERVER_FOLDER }}
+    SERVER_HOST: ${{ secrets.SERVER_HOST }}
+    SERVER_NAME: ${{ secrets.SERVER_NAME }}
+    SSH_KEY_NAME: ${{ secrets.SSH_KEY_NAME }}
+    SSH_PRIVATE_KEY: ${{ secrets.SSH_PRIVATE_KEY }}
+    SSH_USER: ${{ secrets.SSH_USER }}
+
+jobs:
+    install:
+        runs-on: ubuntu-latest
+        environment: production
+        steps:
+            - uses: actions/checkout@v4
+            - uses: actions/setup-python@v5
+              with:
+                python-version: 3.12
+            - name: Check ENVs
+              run: python ./scripts/_general/check_envs.py
+            - name: Setup SSH
+              run: python ./scripts/_general/setup_ssh.py
+            - name: Setup Git
+              run: python ./scripts/first-time-setup/setup_git.py
+            - name: Setup Docker
+              run: python ./scripts/first-time-setup/setup_docker.py
+            - name: Setup 'ntfy'
+              run: python ./scripts/first-time-setup/setup_ntfy.py
+            - name: Setup Repository
+              run: python ./scripts/first-time-setup/setup_repo.py

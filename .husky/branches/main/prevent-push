@@ -1,0 +1,12 @@
+#!/bin/bash
+
+# official_url="https://github.com/CCleanerShot/alert-server.git"
+
+# url=$(git remote get-url origin)
+
+# if [ "$url" = "$official_url" ]; then
+#     echo "! Pushes to the main branch in the official repository is not allowed."
+#     exit 1
+# fi
+
+# exit 0

@@ -1,0 +1,32 @@
+name: Push changes to server
+
+on:
+  # push:
+  #   branches: [main]
+  workflow_dispatch:
+
+env:
+    SERVER_FOLDER: ${{ secrets.SERVER_FOLDER }}
+    SERVER_HOST: ${{ secrets.SERVER_HOST }}
+    SERVER_NAME: ${{ secrets.SERVER_NAME }}
+    SSH_KEY_NAME: ${{ secrets.SSH_KEY_NAME }}
+    SSH_PRIVATE_KEY: ${{ secrets.SSH_PRIVATE_KEY }}
+    SSH_USER: ${{ secrets.SSH_USER }}
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment: production
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: 3.12
+      - name: Check ENVs
+        run: python ./scripts/_general/check_envs.py
+      - name: Setup SSH
+        run: python ./scripts/_general/setup_ssh.py
+      - name: Deploy Changes
+        run: python ./scripts/push-changes/deploy_changes.py
+      - name: Restart Server
+        run: python ./scripts/push-changes/restart_server.py
