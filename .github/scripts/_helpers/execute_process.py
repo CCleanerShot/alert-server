@@ -1,7 +1,9 @@
+import re
 import subprocess
 import sys
 
-
+from _helpers.get_envs import CurrentEnvironment
+from _helpers.get_envs import get_envs
 
 class ProcessOptions:
     print_stderr: bool
@@ -15,8 +17,19 @@ class ProcessOptions:
 
 
     
-def execute_process(command: str, options: ProcessOptions | None = None) -> subprocess.CompletedProcess[str]:
+def execute_process(command: str, logging: bool = True, options: ProcessOptions | None = None) -> subprocess.CompletedProcess[str]:
     cmd = command.strip()
+
+    if logging:
+        env = get_envs()
+
+        for key in CurrentEnvironment.__annotations__:
+            item = env[key]
+            cmd = re.sub(rf"{item}", "<redacted>", cmd)
+
+        print(" ===== EXECUTING COMMAND ===== ")
+        print(cmd)
+
     process = subprocess.run(["bash", "-s"], capture_output=True, input=cmd, text=True)
 
     if options is None:
