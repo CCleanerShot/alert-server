@@ -3,7 +3,7 @@
 # [ ]: Docker cannot be reached
 # [ ]: The official installation steps are modified (such as URL locations)
 
-from _helpers.execute_process import execute_process
+from _helpers.send_ssh import send_ssh
 
 
 def main():
@@ -33,4 +33,4 @@ sudo apt install docker-ce docker-ce-cli containerd.io docker-buildx-plugin dock
 sudo systemctl start docker
 """
 
-    process = execute_process(cmd)
+    send_ssh(cmd)

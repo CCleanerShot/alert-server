@@ -1,4 +1,5 @@
 import os
+import sys
 
 from _helpers.get_envs import CurrentEnvironment
 
@@ -11,4 +12,4 @@ def main():
 
         if value is None:
             print(f"Failed to load ENV: {key}")
-            return 1
+            sys.exit(1)

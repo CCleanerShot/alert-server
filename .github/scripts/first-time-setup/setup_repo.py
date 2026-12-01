@@ -2,8 +2,8 @@
 # [ ]: Github cannot be reached
 # [ ]: The workflow repo's reference cannot be reached (example: privated)
 
-from _helpers.execute_process import execute_process
 from _helpers.get_envs import get_envs
+from _helpers.send_ssh import send_ssh
 
 
 def main():
@@ -20,6 +20,6 @@ mkdir {SERVER_FOLDER}
 git clone {GITHUB_SERVER_URL}/{GITHUB_REPOSITORY}.git {SERVER_FOLDER}/{SERVER_NAME}
 """
 
-    process = execute_process(cmd)
+    send_ssh(cmd)
     
 

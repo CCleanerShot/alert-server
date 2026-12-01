@@ -24,4 +24,4 @@ git checkout "{GITHUB_REF}"
 cp "./config/server.yml" "/etc/ntfy/server.yml"
 """
 
-    process = send_ssh(cmd)
+    send_ssh(cmd)

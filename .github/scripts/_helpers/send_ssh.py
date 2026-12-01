@@ -1,10 +1,9 @@
 import subprocess
 
-from _helpers.execute_process import execute_process
+from _helpers.execute_process import execute_process, ProcessOptions
 from _helpers.get_envs import get_envs
 
-
-def send_ssh(command: str) -> subprocess.CompletedProcess[str]:
+def send_ssh(command: str, options: ProcessOptions | None = None) -> subprocess.CompletedProcess[str]:
     envs = get_envs()
 
     SERVER_HOST = envs["SERVER_HOST"]
@@ -14,10 +13,10 @@ def send_ssh(command: str) -> subprocess.CompletedProcess[str]:
 
     cmd = \
 f"""
-ssh -i "~/.ssh/{SSH_KEY_NAME}" "{SSH_USER}@{SERVER_HOST}" 'bash -s' << 'EOF'
-{command}
+ssh -i /{SSH_KEY_NAME} -o IdentitiesOnly=yes -o BatchMode=yes "{SSH_USER}@{SERVER_HOST}" 'bash -s' << 'EOF'
+{command.strip()}
 EOF
 """
 
-    process = execute_process(cmd)
+    process = execute_process(cmd, options)
     return process

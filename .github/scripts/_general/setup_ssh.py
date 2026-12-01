@@ -13,20 +13,14 @@ def main():
 
     SSH_KEY_NAME = envs["SSH_KEY_NAME"]
     SSH_PRIVATE_KEY = envs["SSH_PRIVATE_KEY"]
-    SERVER_HOST = envs["SERVER_HOST"]
-
-    path_ssh="~/.ssh"
-    path_key=f"{path_ssh}/{SSH_KEY_NAME}"
 
     cmd = \
 f"""
-mkdir -p {path_ssh}"
-echo "{SSH_PRIVATE_KEY}" > "{path_key}"
-chmod 600 "{path_key}"
-ssh-keyscan -H "{SERVER_HOST}" >> ~/.ssh/known_hosts
+echo "{SSH_PRIVATE_KEY}" > "/{SSH_KEY_NAME}"
+chmod 600 "/{SSH_KEY_NAME}"
 """
 
-    process = execute_process(cmd)
+    execute_process(cmd)
 
 
 

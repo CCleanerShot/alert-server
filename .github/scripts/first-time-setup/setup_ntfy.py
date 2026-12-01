@@ -3,7 +3,7 @@
 # [ ]: `ntfy`'s image no longer exists
 # [ ]: Port 80 is already used
 
-from _helpers.execute_process import execute_process
+from _helpers.send_ssh import send_ssh
 
 
 
@@ -14,4 +14,4 @@ docker pull binwiederhier/ntfy
 docker run -p 80:80 -it binwiederhier/ntfy serve
 """
 
-    processes = execute_process(cmd)
+    send_ssh(cmd)
