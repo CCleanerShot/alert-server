@@ -6,6 +6,7 @@ from _helpers.get_envs import get_envs
 def send_ssh(command: str, options: ProcessOptions | None = None) -> subprocess.CompletedProcess[str]:
     envs = get_envs()
 
+    GITHUB_WORKSPACE = envs["GITHUB_WORKSPACE"]
     SERVER_HOST = envs["SERVER_HOST"]
     SERVER_HOST = envs["SERVER_HOST"]
     SSH_KEY_NAME = envs["SSH_KEY_NAME"]
@@ -13,7 +14,7 @@ def send_ssh(command: str, options: ProcessOptions | None = None) -> subprocess.
 
     cmd = \
 f"""
-ssh -i /{SSH_KEY_NAME} -o IdentitiesOnly=yes -o BatchMode=yes "{SSH_USER}@{SERVER_HOST}" 'bash -s' << 'EOF'
+ssh -i "{GITHUB_WORKSPACE}/{SSH_KEY_NAME}" -o IdentitiesOnly=yes -o BatchMode=yes "{SSH_USER}@{SERVER_HOST}" 'bash -s' << 'EOF'
 {command.strip()}
 EOF
 """

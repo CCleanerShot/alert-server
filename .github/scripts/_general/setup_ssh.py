@@ -11,13 +11,20 @@ from _helpers.get_envs import get_envs
 def main():
     envs = get_envs()
 
+    GITHUB_WORKSPACE = envs["GITHUB_WORKSPACE"]
+    SERVER_HOST = envs["SERVER_HOST"]
     SSH_KEY_NAME = envs["SSH_KEY_NAME"]
     SSH_PRIVATE_KEY = envs["SSH_PRIVATE_KEY"]
 
     cmd = \
 f"""
-echo "{SSH_PRIVATE_KEY}" > "/{SSH_KEY_NAME}"
-chmod 600 "/{SSH_KEY_NAME}"
+echo "{SSH_PRIVATE_KEY}" > "{GITHUB_WORKSPACE}/{SSH_KEY_NAME}"
+chmod 600 "{GITHUB_WORKSPACE}/{SSH_KEY_NAME}"
+
+mkdir -p "$HOME/.ssh"
+chmod 700 "$HOME/.ssh"
+ssh-keyscan -H "{SERVER_HOST}" > "$HOME/.ssh/known_hosts"
+chmod 644 "$HOME/.ssh/known_hosts"
 """
 
     execute_process(cmd)
