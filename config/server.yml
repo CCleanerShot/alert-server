@@ -1,0 +1,6 @@
+# NOTE: These first 2 lines are ignored
+# `$<VALUE>`s are replaced by `.github/scripts/push-changes/fix_yaml.py` of the main repository
+
+base-url: $NTFY_BASE_URL
+cache-file: $NTFY_CACHE_FILE
+upstream-base-url: $NTFY_UPSTREAM_BASE_URL

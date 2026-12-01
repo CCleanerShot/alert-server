@@ -26,6 +26,8 @@ jobs:
         run: python .github/scripts/main.py _general check_env
       - name: Setup SSH
         run: python .github/scripts/main.py _general setup_ssh
+      - name: Fix YAML File
+        run: python .github/scripts/main.py push-changes fix_yaml
       - name: Deploy Changes
         run: python .github/scripts/main.py push-changes deploy_changes
       - name: Restart Server
