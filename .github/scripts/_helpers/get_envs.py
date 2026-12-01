@@ -6,6 +6,7 @@ class CurrentEnvironment(TypedDict):
     GITHUB_REF: str
     GITHUB_REPOSITORY: str
     GITHUB_SERVER_URL: str
+    GITHUB_WORKSPACE: str
 
     # Workflow Secrets
     SERVER_FOLDER: str
@@ -20,6 +21,7 @@ def get_envs() -> CurrentEnvironment:
         "GITHUB_REF": os.environ["GITHUB_REF"],
         "GITHUB_REPOSITORY": os.environ["GITHUB_REPOSITORY"],
         "GITHUB_SERVER_URL": os.environ["GITHUB_SERVER_URL"],
+        "GITHUB_WORKSPACE": os.environ["GITHUB_WORKSPACE"],
 
         "SERVER_FOLDER": os.environ["SERVER_FOLDER"],
         "SERVER_HOST": os.environ["SERVER_HOST"],

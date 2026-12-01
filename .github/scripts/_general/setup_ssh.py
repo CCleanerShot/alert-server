@@ -11,13 +11,16 @@ from _helpers.get_envs import get_envs
 def main():
     envs = get_envs()
 
+    GITHUB_WORKSPACE = envs["GITHUB_WORKSPACE"]
     SSH_KEY_NAME = envs["SSH_KEY_NAME"]
     SSH_PRIVATE_KEY = envs["SSH_PRIVATE_KEY"]
 
+    # TODO: fix, as workers are likely not allowed to edit/add contents to root (/)
+    
     cmd = \
 f"""
-echo "{SSH_PRIVATE_KEY}" > "/{SSH_KEY_NAME}"
-chmod 600 "/{SSH_KEY_NAME}"
+echo "{SSH_PRIVATE_KEY}" > "{GITHUB_WORKSPACE}/{SSH_KEY_NAME}"
+chmod 600 "{GITHUB_WORKSPACE}/{SSH_KEY_NAME}"
 """
 
     execute_process(cmd)
