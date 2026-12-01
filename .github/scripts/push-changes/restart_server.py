@@ -14,11 +14,8 @@ def main():
 
     cmd = \
 f"""
-docker restart {SERVER_NAME}
-
-if [ $? -ne 0 ]; then
-    docker run --name {SERVER_NAME} -p 80:80 -d binwiederhier/ntfy serve
-fi
+docker rm -f {SERVER_NAME}
+docker run --name {SERVER_NAME} -p 80:80 -v /etc/ntfy:/etc/ntfy -v /var/cache/ntfy:/var/cache/ntfy -d binwiederhier/ntfy serve
 """
 
     send_ssh(cmd)

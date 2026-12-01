@@ -4,12 +4,16 @@ on:
     workflow_dispatch:
 
 env:
+    NTFY_BASE_URL: ${{ secrets.NTFY_BASE_URL }}
+    NTFY_CACHE_FILE: ${{ secrets.NTFY_CACHE_FILE }}
+    NTFY_UPSTREAM_BASE_URL: ${{ secrets.NTFY_UPSTREAM_BASE_URL }}
     SERVER_FOLDER: ${{ secrets.SERVER_FOLDER }}
     SERVER_HOST: ${{ secrets.SERVER_HOST }}
     SERVER_NAME: ${{ secrets.SERVER_NAME }}
     SSH_KEY_NAME: ${{ secrets.SSH_KEY_NAME }}
     SSH_PRIVATE_KEY: ${{ secrets.SSH_PRIVATE_KEY }}
     SSH_USER: ${{ secrets.SSH_USER }}
+
 
 jobs:
     install:

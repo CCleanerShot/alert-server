@@ -8,6 +8,9 @@ These directories will contain scripts which are specific to an associated workf
 ## List of Environment Secrets
 
 ### `production`:
+- NTFY_BASE_URL
+- NTFY_CACHE_FILE
+- NTFY_UPSTREAM_BASE_URL
 - SERVER_FOLDER
 - SERVER_HOST
 - SERVER_NAME
