@@ -11,7 +11,7 @@ def main():
     cmd = \
 """
 docker pull binwiederhier/ntfy
-docker run -p -d 80:80 -it binwiederhier/ntfy serve
+docker run -p 80:80 -d binwiederhier/ntfy serve
 """
 
     send_ssh(cmd)
