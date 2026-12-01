@@ -1,8 +1,8 @@
 name: Push changes to server
 
 on:
-  # push:
-  #   branches: [main]
+  pull_request:
+    branches: [main]
   workflow_dispatch:
 
 env:
