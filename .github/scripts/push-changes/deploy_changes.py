@@ -10,11 +10,11 @@ from _helpers.send_ssh import send_ssh
 
 
 def main():
-    config = get_envs()
+    envs = get_envs()
 
-    SERVER_FOLDER = config["SERVER_FOLDER"]
-    SERVER_NAME = config["SERVER_NAME"]
-    GITHUB_REF = config["GITHUB_REF"]
+    SERVER_FOLDER = envs["SERVER_FOLDER"]
+    SERVER_NAME = envs["SERVER_NAME"]
+    GITHUB_REF = envs["GITHUB_REF"]
 
     cmd = \
 f"""
