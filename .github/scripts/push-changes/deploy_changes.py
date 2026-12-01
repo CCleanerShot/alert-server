@@ -6,22 +6,33 @@
 # [ ]: `server.yml` contains invalid values
 
 from _helpers.get_envs import get_envs
+from _helpers.execute_process import execute_process
 from _helpers.send_ssh import send_ssh
 
 
 def main():
-    config = get_envs()
+    envs = get_envs()
 
-    SERVER_FOLDER = config["SERVER_FOLDER"]
-    SERVER_NAME = config["SERVER_NAME"]
-    GITHUB_REF = config["GITHUB_REF"]
+    SERVER_FOLDER = envs["SERVER_FOLDER"]
+    SERVER_HOST = envs["SERVER_HOST"]
+    SERVER_NAME = envs["SERVER_NAME"]
+    SSH_KEY_NAME = envs["SSH_KEY_NAME"]
+    SSH_USER = envs["SSH_USER"]
+    GITHUB_REF = envs["GITHUB_REF"]
+    GITHUB_WORKSPACE = envs["GITHUB_WORKSPACE"]
 
     cmd = \
 f"""
-cd "${SERVER_FOLDER}/{SERVER_NAME}"
-git pull
-git checkout "{GITHUB_REF}"
-cp "./config/server.yml" "/etc/ntfy/server.yml"
+scp -i "{GITHUB_WORKSPACE}/{SSH_KEY_NAME}" "{GITHUB_WORKSPACE}/config/server.yml" "{SSH_USER}@{SERVER_HOST}:/etc/ntfy/server.yml"
 """
 
-    process = send_ssh(cmd)
+    execute_process(cmd)
+
+    cmd = \
+f"""
+cd "{SERVER_FOLDER}/{SERVER_NAME}"
+git pull
+git checkout "{GITHUB_REF}"
+"""
+    
+    send_ssh(cmd)
