@@ -17,6 +17,7 @@ def main():
 f"""
 docker pull binwiederhier/ntfy
 docker run --name {SERVER_NAME} -p 80:80 -d binwiederhier/ntfy serve
+mkdir -p /etc/ntfy
 """
 
     send_ssh(cmd)

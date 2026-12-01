@@ -14,10 +14,10 @@ def main():
     envs = get_envs()
 
     SERVER_FOLDER = envs["SERVER_FOLDER"]
+    SERVER_HOST = envs["SERVER_HOST"]
     SERVER_NAME = envs["SERVER_NAME"]
     SSH_KEY_NAME = envs["SSH_KEY_NAME"]
     SSH_USER = envs["SSH_USER"]
-    SERVER_HOST = envs["SERVER_HOST"]
     GITHUB_REF = envs["GITHUB_REF"]
     GITHUB_WORKSPACE = envs["GITHUB_WORKSPACE"]
 
@@ -30,7 +30,7 @@ scp -i "{GITHUB_WORKSPACE}/{SSH_KEY_NAME}" "{GITHUB_WORKSPACE}/config/server.yml
 
     cmd = \
 f"""
-cd "${SERVER_FOLDER}/{SERVER_NAME}"
+cd "{SERVER_FOLDER}/{SERVER_NAME}"
 git pull
 git checkout "{GITHUB_REF}"
 """
