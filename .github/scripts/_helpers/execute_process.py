@@ -26,7 +26,7 @@ def execute_process(command: str, logging: bool = True, options: ProcessOptions 
 
         for key in CurrentEnvironment.__annotations__:
             item = env[key]
-            printed_cmd = re.sub(rf"{item}", "<redacted>", cmd)
+            printed_cmd = re.sub(rf"{item}", "<redacted>", printed_cmd)
 
         print(" ===== EXECUTING COMMAND ===== ")
         print(printed_cmd)
