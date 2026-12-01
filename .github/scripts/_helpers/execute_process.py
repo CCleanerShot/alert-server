@@ -19,16 +19,17 @@ class ProcessOptions:
     
 def execute_process(command: str, logging: bool = True, options: ProcessOptions | None = None) -> subprocess.CompletedProcess[str]:
     cmd = command.strip()
+    printed_cmd = cmd
 
     if logging:
         env = get_envs()
 
         for key in CurrentEnvironment.__annotations__:
             item = env[key]
-            cmd = re.sub(rf"{item}", "<redacted>", cmd)
+            printed_cmd = re.sub(rf"{item}", "<redacted>", cmd)
 
         print(" ===== EXECUTING COMMAND ===== ")
-        print(cmd)
+        print(printed_cmd)
 
     process = subprocess.run(["bash", "-s"], capture_output=True, input=cmd, text=True)
 
