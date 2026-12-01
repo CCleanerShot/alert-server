@@ -16,7 +16,7 @@ def main():
 
     cmd = \
 f"""
-mkdir {SERVER_FOLDER}
+mkdir -p {SERVER_FOLDER}
 git clone {GITHUB_SERVER_URL}/{GITHUB_REPOSITORY}.git {SERVER_FOLDER}/{SERVER_NAME}
 """
 
