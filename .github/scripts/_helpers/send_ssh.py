@@ -14,7 +14,7 @@ def send_ssh(command: str, options: ProcessOptions | None = None) -> subprocess.
 
     cmd = \
 f"""
-ssh -i {GITHUB_WORKSPACE}/{SSH_KEY_NAME} -o IdentitiesOnly=yes -o BatchMode=yes "{SSH_USER}@{SERVER_HOST}" 'bash -s' << 'EOF'
+ssh -i "{GITHUB_WORKSPACE}/{SSH_KEY_NAME}" -o IdentitiesOnly=yes -o BatchMode=yes "{SSH_USER}@{SERVER_HOST}" 'bash -s' << 'EOF'
 {command.strip()}
 EOF
 """
